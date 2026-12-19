@@ -1,0 +1,333 @@
+/* =========================================
+   PAGE À PROPOS — BADZER VISION
+   DESIGN IMMERSIF ET DIAGONAL
+========================================= */
+
+.about {
+    position: relative;
+    width: 100%;
+    min-height: 680px;
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.about-container {
+    position: relative;
+    width: 100%;
+    max-width: 1500px;
+    min-height: 680px;
+    margin: auto;
+    padding: 90px 6%;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+/* =========================================
+   TEXTE À GAUCHE
+========================================= */
+
+.about-content {
+    position: relative;
+    z-index: 3;
+
+    width: 52%;
+    max-width: 650px;
+    padding-right: 35px;
+}
+
+.about-label {
+    display: inline-block;
+    margin-bottom: 25px;
+
+    color: #111111;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.about-content h1 {
+    color: #111111;
+    font-size: clamp(38px, 4.5vw, 65px);
+    line-height: 1.08;
+    font-weight: 900;
+
+    margin-bottom: 25px;
+}
+
+.about-content h1 span {
+    display: inline-block;
+    color: #f5c400;
+}
+
+.about-content p {
+    color: #292929;
+    font-size: 16px;
+    line-height: 1.7;
+
+    max-width: 540px;
+    margin-bottom: 22px;
+}
+
+.about-intro strong {
+    color: #111111;
+}
+
+/* =========================================
+   BOUTON
+========================================= */
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px 25px;
+
+    background: #ffcc00;
+    color: #111111;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+
+    border: none;
+    border-radius: 50px;
+
+    transition: background .3s ease,
+                transform .3s ease;
+}
+
+.about-button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: #111111;
+    color: #ffffff;
+
+    border-radius: 50%;
+}
+
+.about-button:hover {
+    background: #edbb00;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   IMAGE IMMERSIVE À DROITE
+========================================= */
+
+.about-visual {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 63%;
+    height: 100%;
+
+    z-index: 1;
+    overflow: hidden;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    /* Découpe diagonale */
+    clip-path: polygon(
+        19% 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* CONTENEUR IMAGE */
+
+.about-visual-inner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* PHOTOGRAPHIE */
+
+.about-camera {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    outline: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* FUSION PROGRESSIVE AVEC LE BLANC */
+
+.about-visual-inner::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.85) 8%,
+        rgba(255, 255, 255, 0.45) 20%,
+        rgba(255, 255, 255, 0.10) 34%,
+        transparent 48%
+    );
+}
+
+/* SUPPRESSION DES ANCIENS ÉLÉMENTS */
+
+.about-light,
+.about-orbit,
+.about-yellow-detail {
+    display: none !important;
+}
+
+/* =========================================
+   RESPONSIVE TABLETTE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .about-container {
+        padding: 75px 5%;
+    }
+
+    .about-content {
+        width: 53%;
+        padding-right: 20px;
+    }
+
+    .about-content h1 {
+        font-size: 48px;
+    }
+
+    .about-visual {
+        width: 60%;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .about {
+        min-height: auto;
+        overflow: hidden;
+    }
+
+    .about-container {
+        min-height: auto;
+
+        padding: 75px 6% 40px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 30px;
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: none;
+        padding-right: 0;
+    }
+
+    .about-label {
+        margin-bottom: 20px;
+    }
+
+    .about-content h1 {
+        font-size: clamp(36px, 9vw, 48px);
+        line-height: 1.08;
+    }
+
+    .about-content p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .about-button {
+        font-size: 13px;
+    }
+
+    /* IMAGE SOUS LE TEXTE */
+
+    .about-visual {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        height: 350px;
+
+        clip-path: none;
+
+        overflow: hidden;
+    }
+
+    .about-visual-inner {
+        width: 100%;
+        height: 100%;
+    }
+
+ .about-camera {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+
+    border: none;
+    outline: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+    /* FUSION VERTICALE */
+
+    .about-visual-inner::after {
+        background: linear-gradient(
+            180deg,
+            #ffffff 0%,
+            rgba(255, 255, 255, 0.45) 15%,
+            transparent 45%
+        );
+    }
+
+}
