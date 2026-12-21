@@ -2331,3 +2331,37 @@ header .logo img {
         object-position: center;
     }
 }
+
+/* Adaptation générale des images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Adaptation des images sur téléphone */
+@media screen and (max-width: 768px) {
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        width: 100%;
+        max-width: 100%;
+        margin: 20px auto;
+    }
+
+    .about-image img {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        margin: auto;
+    }
+}

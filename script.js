@@ -66,9 +66,12 @@
             const boutonEnvoi = formulaire.querySelector(
                 '[type="submit"]'
             );
+            const statut = document.getElementById('contact-status');
 
             if (!boutonEnvoi || !window.emailjs) {
-                alert("Le service d'envoi EmailJS n'est pas disponible.");
+                if (statut) {
+                    statut.textContent = "Le service d'envoi est indisponible. Réessayez plus tard.";
+                }
                 return;
             }
 
@@ -76,6 +79,7 @@
 
             boutonEnvoi.disabled = true;
             boutonEnvoi.textContent = 'Envoi en cours...';
+            if (statut) statut.textContent = 'Envoi de votre demande en cours...';
 
             try {
 
@@ -103,22 +107,24 @@
                 // 2. CONFIRMATION AU CLIENT
                 // =================================
 
-                await emailjs.send(
-                    'service_vx7ckrx',
-                    'template_y09j5gn',
-                    donnees
-                );
+                let confirmationEnvoyee = true;
+                try {
+                    await emailjs.send(
+                        'service_vx7ckrx',
+                        'template_y09j5gn',
+                        donnees
+                    );
+                    console.log('Confirmation client envoyée.');
+                } catch (erreurConfirmation) {
+                    confirmationEnvoyee = false;
+                    console.error('La demande a été envoyée, mais la confirmation client a échoué :', erreurConfirmation);
+                }
 
-                console.log('Confirmation client envoyée.');
-
-                // =================================
-                // SUCCÈS
-                // =================================
-
-                alert(
-                    'Merci ! Votre demande a bien été envoyée. Un e-mail de confirmation vous a été adressé.'
-                );
-
+                if (statut) {
+                    statut.textContent = confirmationEnvoyee
+                        ? 'Merci ! Votre demande a bien été envoyée. Un e-mail de confirmation vous a été adressé.'
+                        : 'Votre demande a bien été envoyée, mais l’e-mail de confirmation n’a pas pu être envoyé.';
+                }
                 formulaire.reset();
 
             } catch (erreur) {
@@ -127,9 +133,9 @@
                 console.error('STATUS :', erreur.status);
                 console.error('MESSAGE :', erreur.text);
 
-                alert(
-                    "Une erreur est survenue lors de l'envoi. Veuillez réessayer."
-                );
+                if (statut) {
+                    statut.textContent = "Une erreur est survenue lors de l'envoi. Veuillez réessayer.";
+                }
 
             } finally {
 
